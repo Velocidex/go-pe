@@ -41,14 +41,14 @@ func (self *ReaderWrapper) Seek(offset int64) {
 func (self *ReaderWrapper) CopyRange(
 	ctx context.Context,
 	writer io.Writer, start, end int64) error {
-	if end-start < 0 || end-start > GetHashSizeLimit() {
+	if start < 0 || end < start || end-start > GetHashSizeLimit() {
 		return fmt.Errorf("Range size exceeded: %#x", end-start)
 	}
 
 	self.offset = start
-	CopyN(ctx, writer, self, end-self.offset)
+	_, err := CopyN(ctx, writer, self, end-self.offset)
 
-	return nil
+	return err
 }
 
 func (self *ReaderWrapper) Tell() int64 {
@@ -112,7 +112,7 @@ func CopyN(ctx context.Context, dst io.Writer, src io.Reader, count int64) (
 	for count > 0 {
 		select {
 		case <-ctx.Done():
-			return offset, nil
+			return offset, ctx.Err()
 
 		default:
 			read_buff := *buff
