@@ -1274,6 +1274,9 @@ func (self *IMAGE_FILE_HEADER) Machine() *Enumeration {
 
       case 34404:
          name = "IMAGE_FILE_MACHINE_AMD64"
+	 
+      case 43620:
+         name = "IMAGE_FILE_MACHINE_ARM64"
 }
    return &Enumeration{Value: uint64(value), Name: name}
 }
@@ -2098,6 +2101,13 @@ func (self Enumeration) DebugString() string {
 
 
 func ParseArray_IMAGE_DATA_DIRECTORY(profile *PeProfile, reader io.ReaderAt, offset int64, count int) []*IMAGE_DATA_DIRECTORY {
+    if count <= 0 {
+      count = 0
+    }
+    if count > 4000000 {
+       count = 4000000
+    }
+
     result := make([]*IMAGE_DATA_DIRECTORY, 0, count)
     for i:=0; i<count; i++ {
       value := profile.IMAGE_DATA_DIRECTORY(reader, offset)
@@ -2108,6 +2118,12 @@ func ParseArray_IMAGE_DATA_DIRECTORY(profile *PeProfile, reader io.ReaderAt, off
 }
 
 func ParseArray_IMAGE_RESOURCE_DIRECTORY_ENTRY(profile *PeProfile, reader io.ReaderAt, offset int64, count int) []*IMAGE_RESOURCE_DIRECTORY_ENTRY {
+    if count <= 0 {
+      count = 0
+    }
+    if count > 4000000 {
+       count = 4000000
+    }
     result := make([]*IMAGE_RESOURCE_DIRECTORY_ENTRY, 0, count)
     for i:=0; i<count; i++ {
       value := profile.IMAGE_RESOURCE_DIRECTORY_ENTRY(reader, offset)
@@ -2118,6 +2134,12 @@ func ParseArray_IMAGE_RESOURCE_DIRECTORY_ENTRY(profile *PeProfile, reader io.Rea
 }
 
 func ParseArray_MESSAGE_RESOURCE_BLOCK(profile *PeProfile, reader io.ReaderAt, offset int64, count int) []*MESSAGE_RESOURCE_BLOCK {
+    if count <= 0 {
+      count = 0
+    }
+    if count > 4000000 {
+       count = 4000000
+    }
     result := make([]*MESSAGE_RESOURCE_BLOCK, 0, count)
     for i:=0; i<count; i++ {
       value := profile.MESSAGE_RESOURCE_BLOCK(reader, offset)
@@ -2128,6 +2150,12 @@ func ParseArray_MESSAGE_RESOURCE_BLOCK(profile *PeProfile, reader io.ReaderAt, o
 }
 
 func ParseArray_byte(profile *PeProfile, reader io.ReaderAt, offset int64, count int) []byte {
+    if count <= 0 {
+      count = 0
+    }
+    if count > 4000000 {
+       count = 4000000
+    }
     result := make([]byte, 0, count)
     for i:=0; i<count; i++ {
       value := ParseUint8(reader, offset)
@@ -2138,6 +2166,12 @@ func ParseArray_byte(profile *PeProfile, reader io.ReaderAt, offset int64, count
 }
 
 func ParseArray_uint16(profile *PeProfile, reader io.ReaderAt, offset int64, count int) []uint16 {
+    if count <= 0 {
+      count = 0
+    }
+    if count > 4000000 {
+       count = 4000000
+    }
     result := make([]uint16, 0, count)
     for i:=0; i<count; i++ {
       value := ParseUint16(reader, offset)
@@ -2148,6 +2182,12 @@ func ParseArray_uint16(profile *PeProfile, reader io.ReaderAt, offset int64, cou
 }
 
 func ParseArray_uint32(profile *PeProfile, reader io.ReaderAt, offset int64, count int) []uint32 {
+    if count <= 0 {
+      count = 0
+    }
+    if count > 4000000 {
+       count = 4000000
+    }
     result := make([]uint32, 0, count)
     for i:=0; i<count; i++ {
       value := ParseUint32(reader, offset)
@@ -2158,6 +2198,12 @@ func ParseArray_uint32(profile *PeProfile, reader io.ReaderAt, offset int64, cou
 }
 
 func ParseArray_uint64(profile *PeProfile, reader io.ReaderAt, offset int64, count int) []uint64 {
+    if count <= 0 {
+      count = 0
+    }
+    if count > 4000000 {
+       count = 4000000
+    }
     result := make([]uint64, 0, count)
     for i:=0; i<count; i++ {
       value := ParseUint64(reader, offset)
@@ -2168,7 +2214,8 @@ func ParseArray_uint64(profile *PeProfile, reader io.ReaderAt, offset int64, cou
 }
 
 func ParseInt32(reader io.ReaderAt, offset int64) int32 {
-    data := make([]byte, 4)
+    var buf [4]byte
+    data := buf[:] 
     _, err := reader.ReadAt(data, offset)
     if err != nil {
        return 0
@@ -2177,7 +2224,8 @@ func ParseInt32(reader io.ReaderAt, offset int64) int32 {
 }
 
 func ParseUint16(reader io.ReaderAt, offset int64) uint16 {
-    data := make([]byte, 2)
+    var buf [2]byte
+    data := buf[:] 
     _, err := reader.ReadAt(data, offset)
     if err != nil {
        return 0
@@ -2186,7 +2234,8 @@ func ParseUint16(reader io.ReaderAt, offset int64) uint16 {
 }
 
 func ParseUint32(reader io.ReaderAt, offset int64) uint32 {
-    data := make([]byte, 4)
+    var buf [4]byte
+    data := buf[:] 
     _, err := reader.ReadAt(data, offset)
     if err != nil {
        return 0
@@ -2195,7 +2244,8 @@ func ParseUint32(reader io.ReaderAt, offset int64) uint32 {
 }
 
 func ParseUint64(reader io.ReaderAt, offset int64) uint64 {
-    data := make([]byte, 8)
+    var buf [8]byte
+    data := buf[:] 
     _, err := reader.ReadAt(data, offset)
     if err != nil {
        return 0
@@ -2204,7 +2254,8 @@ func ParseUint64(reader io.ReaderAt, offset int64) uint64 {
 }
 
 func ParseUint8(reader io.ReaderAt, offset int64) byte {
-    result := make([]byte, 1)
+    var buf [1]byte
+    result := buf[:] 
     _, err := reader.ReadAt(result, offset)
     if err != nil {
        return 0
@@ -2213,7 +2264,8 @@ func ParseUint8(reader io.ReaderAt, offset int64) byte {
 }
 
 func ParseTerminatedString(reader io.ReaderAt, offset int64) string {
-   data := make([]byte, 1024)
+   var buf [1024]byte
+   data := buf[:] 
    n, err := reader.ReadAt(data, offset)
    if err != nil && err != io.EOF {
      return ""
@@ -2226,6 +2278,12 @@ func ParseTerminatedString(reader io.ReaderAt, offset int64) string {
 }
 
 func ParseString(reader io.ReaderAt, offset int64, length int64) string {
+   if length <= 0 {
+     length = 0
+   }
+   if length > 4000000 {
+      length = 4000000
+   }
    data := make([]byte, length)
    n, err := reader.ReadAt(data, offset)
    if err != nil && err != io.EOF {
@@ -2236,7 +2294,8 @@ func ParseString(reader io.ReaderAt, offset int64, length int64) string {
 
 
 func ParseTerminatedUTF16String(reader io.ReaderAt, offset int64) string {
-   data := make([]byte, 1024)
+   var buf [1024]byte
+   data := buf[:] 
    n, err := reader.ReadAt(data, offset)
    if err != nil && err != io.EOF {
      return ""
@@ -2253,6 +2312,12 @@ func ParseTerminatedUTF16String(reader io.ReaderAt, offset int64) string {
 }
 
 func ParseUTF16String(reader io.ReaderAt, offset int64, length int64) string {
+    if length <= 0 {
+      length = 0
+    }
+    if length > 4000000 {
+       length = 4000000
+    }
    data := make([]byte, length)
    n, err := reader.ReadAt(data, offset)
    if err != nil && err != io.EOF {
