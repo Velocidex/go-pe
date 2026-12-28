@@ -8,16 +8,17 @@ type IMAGE_EXPORT_DESCRIPTOR struct {
 	DLLName   string
 }
 
-/* Is the virtual address within the export directory.
+/*
+Is the virtual address within the export directory.
 
-   https://docs.microsoft.com/en-us/windows/win32/debug/pe-format#the-edata-section-image-only
+	https://docs.microsoft.com/en-us/windows/win32/debug/pe-format#the-edata-section-image-only
 
-   Each entry in the export address table is a field that uses one of
-   two formats in the following table. If the address specified is not
-   within the export section (as defined by the address and length
-   that are indicated in the optional header), the field is an export
-   RVA, which is an actual address in code or data. Otherwise, the
-   field is a forwarder RVA, which names a symbol in another DLL.
+	Each entry in the export address table is a field that uses one of
+	two formats in the following table. If the address specified is not
+	within the export section (as defined by the address and length
+	that are indicated in the optional header), the field is an export
+	RVA, which is an actual address in code or data. Otherwise, the
+	field is a forwarder RVA, which names a symbol in another DLL.
 */
 func IsInExportDir(dir *IMAGE_DATA_DIRECTORY, va uint32) bool {
 	start := dir.VirtualAddress()
@@ -156,18 +157,16 @@ func (self *IMAGE_NT_HEADERS) ExportTable(
 	// Now list exported functions without a name (by ordinal)
 	if len(func_table) > 0 {
 		base := desc.Base()
-		for i := 0; i < len(func_table)-1; i++ {
-			ordinal := base + uint32(i)
-			_, pres := seen[ordinal]
+		for i := 0; i < len(func_table); i++ {
+			idx := uint32(i)
+			_, pres := seen[idx]
 			if !pres {
-				seen[ordinal] = true
-				if i < len(func_table) {
-					result = append(result, &IMAGE_EXPORT_DESCRIPTOR{
-						Ordinal: int(ordinal),
-						DLLName: dll_name,
-						RVA:     int64(func_table[i]),
-					})
-				}
+				seen[idx] = true
+				result = append(result, &IMAGE_EXPORT_DESCRIPTOR{
+					Ordinal: int(base + idx),
+					DLLName: dll_name,
+					RVA:     int64(func_table[i]),
+				})
 			}
 		}
 	}
@@ -176,7 +175,9 @@ func (self *IMAGE_NT_HEADERS) ExportTable(
 }
 
 func (self *IMAGE_EXPORT_DIRECTORY) DLLName(rva_resolver *RVAResolver) string {
-	offset, _ := rva_resolver.GetFileAddress(self.Name())
-	result := ParseTerminatedString(self.Reader, int64(offset))
-	return result
+	offset, err := rva_resolver.GetFileAddress(self.Name())
+	if err != nil {
+		return ""
+	}
+	return ParseTerminatedString(self.Reader, int64(offset))
 }
