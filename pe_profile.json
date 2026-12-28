@@ -56,6 +56,7 @@
         "Machine": [0, ["Enumeration", {
             "choices": {
                 "34404": "IMAGE_FILE_MACHINE_AMD64",
+                "43620": "IMAGE_FILE_MACHINE_ARM64",
                 "448": "IMAGE_FILE_MACHINE_ARM",
                 "332": "IMAGE_FILE_MACHINE_I386",
                 "512": "IMAGE_FILE_MACHINE_IA64"
