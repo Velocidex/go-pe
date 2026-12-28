@@ -83,9 +83,10 @@ func (self *MESSAGE_RESOURCE_ENTRY) Message() string {
 
 	switch self.Flags() {
 	case 0: // AnsiFlag
+		fallthrough
 
-		// If we dont know the type, just extract the raw string. This
-		// is usually OK.
+	// If we dont know the type, just extract the raw string. This
+	// is usually OK.
 	default:
 		result = ParseString(
 			self.Reader,
