@@ -5,7 +5,7 @@ debug:
 	dlv debug ./cmd/ -- info ${PE}
 
 generate:
-	binparsegen conversion.spec.yaml > pe_gen.go
+	binparsegen conversion.spec.yaml | gofmt > pe_gen.go
 
 windows:
 	GOOS=windows GOARCH=amd64  go build -o cmd/peinfo.exe cmd/*.go
