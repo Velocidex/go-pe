@@ -67,3 +67,74 @@ FieldWhiteList:
   tagVS_FIXEDFILEINFO: []
   _IMAGE_IMPORT_DESCRIPTOR: [Name, Characteristics, OriginalFirstThunk]
   _IMAGE_IMPORT_BY_NAME: [Name]
+
+CachedFields:
+  CV_RSDS_HEADER:
+    - GUID
+    - Age
+  MESSAGE_RESOURCE_BLOCK:
+    - LowId
+    - HighId
+    - OffsetToEntries
+  MESSAGE_RESOURCE_DATA:
+    - NumberOfBlocks
+  MESSAGE_RESOURCE_ENTRY:
+    - Length
+    - Flags
+  PrefixedString:
+    - Length
+    - _Buffer
+  ResourceString:
+    - Length
+    - ValueLength
+    - Type
+  StringFileInfo:
+    - Length
+    - ValueLength
+    - Type
+  StringTable:
+    - Length
+    - ValueLength
+    - Type
+  VS_VERSIONINFO:
+    - Length
+    - ValueLength
+  WIN_CERTIFICATE:
+    - Length
+    - Revision
+    - CertificateType
+  GENERIC_DIRECTORY:
+    - TimeDateStamp  # UnixTimeStamp32
+  GUID:
+    - Data1
+    - Data2
+    - Data3
+    - Data4
+  IMAGE_DATA_DIRECTORY:
+    - DirSize
+    - VirtualAddress
+  IMAGE_DEBUG_DIRECTORY:
+    - AddressOfRawData
+    - TimeDateStamp
+  IMAGE_EXPORT_DIRECTORY:
+    - AddressOfFunctions
+    - AddressOfNameOrdinals
+    - AddressOfNames
+    - Base
+    - Name
+    - NumberOfFunctions
+    - NumberOfNames
+    - TimeDateStamp
+    - ordinals
+    - names
+    - funcs64
+  IMAGE_THUNK_DATA32:
+    - AddressOfData
+    - ForwarderString
+    - Function
+    - Ordinal
+  IMAGE_THUNK_DATA64:
+    - AddressOfData
+    - ForwarderString
+    - Function
+    - Ordinal
